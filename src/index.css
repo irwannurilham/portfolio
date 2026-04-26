@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-white text-dark selection:bg-legoYellow/50 selection:text-dark;
+    font-family: 'Outfit', sans-serif;
+  }
+}
+
+@layer components {
+  /* Official LEGO Style Buttons */
+  .btn-lego {
+    @apply px-8 py-3 bg-legoYellow text-dark font-black rounded-full transition-all duration-200
+           shadow-[0_4px_0_#d9b500] hover:translate-y-[2px] hover:shadow-[0_2px_0_#d9b500]
+           active:translate-y-[4px] active:shadow-none flex items-center justify-center gap-2;
+  }
+
+  .btn-lego-red {
+    @apply px-8 py-3 bg-legoRed text-white font-black rounded-full transition-all duration-200
+           shadow-[0_4px_0_#b30009] hover:translate-y-[2px] hover:shadow-[0_2px_0_#b30009]
+           active:translate-y-[4px] active:shadow-none flex items-center justify-center gap-2;
+  }
+
+  .btn-lego-blue {
+    @apply px-8 py-3 bg-legoBlue text-white font-black rounded-full transition-all duration-200
+           shadow-[0_4px_0_#005691] hover:translate-y-[2px] hover:shadow-[0_2px_0_#005691]
+           active:translate-y-[4px] active:shadow-none flex items-center justify-center gap-2;
+  }
+
+  /* Studded Background Pattern */
+  .lego-pattern {
+    @apply bg-white;
+  }
+
+  .lego-studs {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .lego-studs::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.15;
+    background-image: radial-gradient(circle, white 40%, transparent 42%);
+    background-size: 12px 12px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .lego-card {
+    @apply bg-white border-2 border-[#f0f0f0] rounded-3xl p-8 transition-all duration-300
+           hover:shadow-xl hover:border-legoYellow/40;
+  }
+
+  .section-padding {
+    @apply py-24 px-6 md:px-12 max-w-7xl mx-auto;
+  }
+
+  /* Premium Micro-Interactions */
+  .glow-hover:hover {
+    box-shadow: 0 0 20px rgba(255, 207, 0, 0.4);
+  }
+
+  .glow-hover-red:hover {
+    box-shadow: 0 0 20px rgba(227, 25, 24, 0.4);
+  }
+
+  .animated-underline {
+    position: relative;
+    display: inline-block;
+  }
+
+  .animated-underline::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: -4px;
+    left: 0;
+    background-color: currentColor;
+    transition: width 0.3s ease;
+  }
+
+  .animated-underline:hover::after {
+    width: 100%;
+  }
+
+  /* Cinematic Text Reveal */
+  .text-reveal {
+    overflow: hidden;
+  }
+
+  .text-reveal span {
+    display: inline-block;
+  }
+
+  /* Parallax Container */
+  .parallax-wrap {
+    perspective: 1000px;
+  }
+}
+
+.title-lego {
+  @apply font-black text-5xl md:text-7xl tracking-tighter italic uppercase;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track { @apply bg-white; }
+::-webkit-scrollbar-thumb { @apply bg-legoYellow border-4 border-white rounded-full; }
+
+.scroll-smooth {
+  scroll-behavior: smooth;
+}
+
+/* Custom Cursor Placeholder */
+.custom-cursor {
+  width: 40px;
+  height: 40px;
+  border: 2px solid theme('colors.legoYellow');
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  transition: transform 0.1s ease;
+}
